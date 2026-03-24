@@ -52,8 +52,34 @@
             display: inline-block; padding: 16px 32px; border-radius: 30px;
             text-decoration: none; font-weight: 600; transition: 0.3s;
         }
-        .btn-primary { background: var(--apple-black); color: white; }
-        .btn-primary:hover { transform: scale(1.05); background: var(--vangogh-blue); }
+        /* 1. 基础状态：加入渐变和动画 */
+        .btn-primary {
+            background: linear-gradient(135deg, #1c3a63 0%, #274d8a 50%, #fbd043 100%);
+            background-size: 200% 200%; /* 放大背景，让它有波动的空间 */
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.3s ease; /* 仅保留缩放的平滑过渡 */
+            animation: gradientMove 5s ease infinite; /* 像星空一样流动的关键 */
+            cursor: pointer;
+        }
+
+        /* 2. 悬停状态：保留 Apple 的放大效果 */
+        .btn-primary:hover {
+            transform: scale(1.05); /* 悬停时微微放大，非常 Apple */
+            box-shadow: 0 10px 20px rgba(28, 58, 99, 0.2); /* 增加一点点艺术阴影 */
+        }
+
+        /* 3. 动画定义：让颜色动起来 */
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
         /* 关于我 (Apple Style Card) */
         .about-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; align-items: center; margin-top: 50px; }
